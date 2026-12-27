@@ -5,6 +5,26 @@ from collections import Counter
 
 stats = Counter()
 vowels = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"
+# Initial rieul beside a vertical vowel: (widen the rieul, shift the rest
+# right) in normal-master units. The redrawn rieul inherits the source
+# bounding box, already narrow beside a vowel, and the 0.725 condense plus
+# unscaled stem weight crushes its counters; for ㅓㅔㅕㅖ the neighbour rule
+# in pieces() also clips its right side. Widening alone would collide with
+# the vowel, so the vowel (and, by less, any final) moves right with it.
+RIEUL_OPEN = {
+    "ㅏ": (20, 25),
+    "ㅐ": (40, 65),
+    "ㅑ": (20, 25),
+    "ㅒ": (40, 75),
+    "ㅓ": (70, 70),
+    "ㅔ": (65, 65),
+    "ㅕ": (70, 70),
+    "ㅖ": (65, 65),
+    "ㅣ": (45, 75),
+}
+# Complex vowels keep the rieul merged with the horizontal stroke, so the
+# combined contour is stretched slightly and the right pillar shifts.
+RIEUL_COMPLEX = {"ㅘ": 0, "ㅙ": 35, "ㅚ": 35, "ㅝ": 35, "ㅞ": 35, "ㅟ": 35, "ㅢ": 35}
 
 
 def Y(y):
@@ -310,8 +330,9 @@ def pieces(cp, g):
     return jobs
 
 
-def draw(j, kind, args):
+def draw(j, kind, args, widen=0):
     width = (0.725, 0.58)[j // 3]
+    widen *= width / 0.725
     k = j % 3
     thick = (61, 16, 101)[k] * (0.94 if j >= 3 else 1)
     hair = (21, 10, 43)[k]
@@ -353,7 +374,7 @@ def draw(j, kind, args):
         return ra(
             Stroke(),
             l * width + 6,
-            r * width - (21, 15, 33)[k],
+            r * width - (21, 15, 33)[k] + widen,
             Y(b) + 6,
             Y(t) - 10,
             thick * 0.89,
@@ -363,7 +384,7 @@ def draw(j, kind, args):
         l, r, b, t = args
         return rieul(
             l * width + 6,
-            r * width - (15 if b < 0 and r < 530 else 6),
+            r * width - (15 if b < 0 and r < 530 else 6) + widen,
             Y(b) + 6,
             Y(t) - 10,
             min((r - l) * width * 0.34, thick * 0.88),
@@ -388,6 +409,53 @@ def remake(cp, g, masters, fit):
     jobs = pieces(cp, g)
     if not jobs:
         return masters
+    # Initial rieul opening (see RIEUL_OPEN). The initial contour itself is
+    # redrawn wider; every other contour shifts right, tall vowel contours
+    # by the full shift and finals by less so they stay centred.
+    initial = (cp - 44032) // 588 if 44032 <= cp <= 55203 else -1
+    vowel = vowels[(cp - 44032) // 28 % 21] if initial >= 0 else ""
+    widen, shift = RIEUL_OPEN.get(vowel, (0, 0)) if initial == 5 else (0, 0)
+    complex_shift = RIEUL_COMPLEX.get(vowel, 0) if initial == 5 else 0
+    if widen or complex_shift:
+        stats["rieul-open"] += 1
+    boxes = []
+    start = 0
+    for stop in g.endPtsOfContours:
+        p = g.coordinates[start : stop + 1]
+        x, y = zip(*p)
+        boxes.append((min(x), max(x), min(y), max(y)))
+        start = stop + 1
+
+    def is_initial_rieul(i):
+        return (
+            i in jobs
+            and jobs[i][0] in ("r", "ra")
+            and jobs[i][1][2] > 92
+            and initial == 5
+        )
+
+    def moved(j, i, pts):
+        scale = (0.725, 0.58)[j // 3] / 0.725
+        if is_initial_rieul(i):
+            return pts
+        if shift:
+            dx = round(shift * scale * (1 if boxes[i][3] > 600 else 0.45))
+            return [(x + dx, y) for x, y in pts]
+        if complex_shift:
+            if i in jobs and jobs[i][0] in ("i", "pair"):
+                dx = round(complex_shift * scale)
+                return [(x + dx, y) for x, y in pts]
+            if boxes[i][3] > 600:
+                # Rieul merged with the horizontal stroke: stretch it a
+                # little around its left edge instead of redrawing it.
+                left = min(x for x, y in pts)
+                return [
+                    (round(left + (x - left) * 1.06), y) for x, y in pts
+                ]
+            dx = round(complex_shift * scale * 0.45)
+            return [(x + dx, y) for x, y in pts]
+        return pts
+
     stems = []
     flags = []
     ends = []
@@ -403,21 +471,23 @@ def remake(cp, g, masters, fit):
                     pts, ff = batch[j][part]
                     if j == 0:
                         flags.extend(ff)
-                    new[j].extend(pts)
+                    new[j].extend(moved(j, i, pts))
                 ends.append(len(flags) - 1)
             a = b + 1
             continue
         elif i in jobs:
             for j in range(6):
-                pts, ff = draw(j, *jobs[i])
+                pts, ff = draw(
+                    j, *jobs[i], widen=widen if is_initial_rieul(i) else 0
+                )
                 if j == 0:
                     flags.extend(ff)
-                new[j].extend(pts)
+                new[j].extend(moved(j, i, pts))
                 assert len(new[j]) == len(flags), (chr(cp), i, j, jobs[i])
         else:
             flags.extend(g.flags[a : b + 1])
             for j in range(6):
-                new[j].extend(masters[j][a : b + 1])
+                new[j].extend(moved(j, i, masters[j][a : b + 1]))
         ends.append(len(flags) - 1)
         a = b + 1
     from array import array
@@ -429,7 +499,9 @@ def remake(cp, g, masters, fit):
         if parts == 3:
             g.flags[0] |= 64
         for j, row in enumerate(new):
-            move = fit(ends, row, stem, parts, (15, 17, 13)[j % 3])
+            # Keep a clear channel between an initial rieul and the vowel.
+            target = (30, 32, 28) if (widen or complex_shift) else (15, 17, 13)
+            move = fit(ends, row, stem, parts, target[j % 3])
             if move:
                 stats["fit"] += 1
                 end = ends[stem + parts - 1] + 1
