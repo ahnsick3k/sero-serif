@@ -1,6 +1,6 @@
-"""Build the 0.3.2 patch on top of the released 0.3.1 binary.
+"""Build the 0.3.3 patch on top of the released 0.3.2 binary.
 
-Only import three proof glyphs. This keeps compiler-dependent rounding in
+Only import the 28 ㄹ + ㅒ syllables. This keeps compiler-dependent rounding in
 unrelated variable outlines exactly as it was in the prior release.
 """
 
@@ -11,12 +11,11 @@ from fontTools.ttLib import TTFont
 root = Path(__file__).resolve().parents[1]
 base = TTFont(sys.argv[1], recalcTimestamp=False)
 proof = TTFont(root / "tools/proof.ttf")
-assert base["name"].getDebugName(5) == "Version 0.310"
-assert proof["name"].getDebugName(5) == "Version 0.320"
-for ch in "랴리릐":
-    old = base.getBestCmap()[ord(ch)]
-    new = proof.getBestCmap()[ord(ch)]
-    assert base["hmtx"][old][0] == proof["hmtx"][new][0]
+assert base["name"].getDebugName(5) == "Version 0.320"
+assert proof["name"].getDebugName(5) == "Version 0.330"
+for cp in range(ord("럐"), ord("럐") + 28):
+    old = base.getBestCmap()[cp]
+    new = proof.getBestCmap()[cp]
     base["glyf"][old] = proof["glyf"][new]
     base["gvar"].variations[old] = proof["gvar"].variations[new]
     base["hmtx"][old] = proof["hmtx"][new]

@@ -1,4 +1,4 @@
-"""Optical drawing for the leading rieul in 라, 랴, 리 and 릐."""
+"""Optical drawing for the leading rieul in 라, 랴, 럐, 리 and 릐."""
 
 
 def ra(s, lo, hi, b, t, stem, hair):
@@ -42,7 +42,7 @@ def ra(s, lo, hi, b, t, stem, hair):
     return s.close()
 
 
-def refine_rieul(ch, glyph, rows, stroke):
+def refine_rieul(ch, glyph, rows, stroke, index=0):
     """Fit the curved 라 form to 95% of the original leading contour.
 
     Apply after spacing so the vowel and advance remain in place. 릐 has a
@@ -62,10 +62,11 @@ def refine_rieul(ch, glyph, rows, stroke):
         part.draw(pen, None)
         return pen.bounds
 
-    end = glyph.endPtsOfContours[0] + 1
-    assert glyph.numberOfContours == (3 if ch == "릐" else 2)
+    start = glyph.endPtsOfContours[index - 1] + 1 if index else 0
+    end = glyph.endPtsOfContours[index] + 1
+    assert glyph.numberOfContours == {"릐": 3, "럐": 5}.get(ch, 2)
     for j, row in enumerate(rows):
-        l, b, r, t = bounds(row[:end], glyph.flags[:end])
+        l, b, r, t = bounds(row[start:end], glyph.flags[start:end])
         cx, cy = (l + r) / 2, (b + t) / 2
         k = j % 3
         stem = (61, 16, 101)[k] * (0.94 if j >= 3 else 1) * 0.89
@@ -76,11 +77,11 @@ def refine_rieul(ch, glyph, rows, stroke):
             points = [
                 (x, y - max(0, x - cx) * 0.19 if y < b + 135 else y) for x, y in points
             ]
-            start = glyph.endPtsOfContours[1] + 1
-            bar = row[start:]
+            bar_start = glyph.endPtsOfContours[1] + 1
+            bar = row[bar_start:]
             xmin = min(x for x, y in bar)
             xmax = max(x for x, y in bar)
-            row[start:] = [
+            row[bar_start:] = [
                 (
                     round(x - 10 * (x - xmin) / (xmax - xmin)),
                     round(y - 0.08 * (x - (xmin + xmax) / 2)),
@@ -90,12 +91,14 @@ def refine_rieul(ch, glyph, rows, stroke):
         left, bottom, right, top = bounds(points, flags)
         sx = 0.95 * (r - l) / (right - left)
         sy = 0.95 * (t - b) / (top - bottom)
-        row[:end] = [
+        row[start:end] = [
             (
                 round(cx + (x - (left + right) / 2) * sx),
                 round(cy + (y - (bottom + top) / 2) * sy),
             )
             for x, y in points
         ]
-    glyph.flags = array("B", flags) + glyph.flags[end:]
-    glyph.endPtsOfContours = [i + len(flags) - end for i in glyph.endPtsOfContours]
+    glyph.flags = glyph.flags[:start] + array("B", flags) + glyph.flags[end:]
+    glyph.endPtsOfContours[index:] = [
+        i + len(flags) - (end - start) for i in glyph.endPtsOfContours[index:]
+    ]

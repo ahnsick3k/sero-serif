@@ -42,6 +42,7 @@ proof = (
 proof += " 타이포그래피 활자 조용히 피어나는 새벽 고요의 언어 흔들리는 꽃들과 바람 비밀 맑은 밝은 넓은 젊은 없앴 읊다 앉다 괜찮아 너에게 닿기를 모든 순간을 기억해 차분한 문장 숲을 걷다 겨울 저녁 봄날 초여름 아름다움 빗소리 동해물과 백두산이 마르고 닳도록 오늘이라면 한강 좋아요 달이 뜨는 밤 너와 나의 마음 사이로 사람들 노을 윤슬 함께 꿈을 꾸다 첫눈이 내리던 날 깊고 푸른 바다"
 proof += "랄락랆랇랖랏ᄅ힐한글"
 proof += "라래랴럐러레려례로롸뢔뢰료루뤄뤠뤼류르릐리락란랄람랍랑린릴림립링럭런럴럼럽렁렉렌렐렘렙렝자리"
+proof += "".join(chr(ord("럐") + i) for i in range(28))
 quick = "--proof" in sys.argv
 from forms import remake, stats
 
@@ -83,9 +84,9 @@ for key, val in {
     0: "Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)\nCopyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
     1: "Sero Serif",
     2: "Regular",
-    3: "0.320;NONE;SeroSerif-Regular",
+    3: "0.330;NONE;SeroSerif-Regular",
     4: "Sero Serif Regular",
-    5: "Version 0.320",
+    5: "Version 0.330",
     6: "SeroSerif-Regular",
     9: "Original designs by Yanghee Ryu and Rodrigo Fuenzalida. Adapted for Sero Serif.",
     10: "Independent condensed variable display typeface. Based on Gowun Batang and Instrument Serif.",
@@ -95,7 +96,7 @@ for key, val in {
     names.setName(val, key, 3, 1, 1033)
 for key, val in {1: "세로 세리프", 2: "Regular", 4: "세로 세리프 Regular"}.items():
     names.setName(val, key, 3, 1, 1042)
-f["head"].fontRevision = 0.32
+f["head"].fontRevision = 0.33
 f["OS/2"].achVendID = "NONE"
 f["OS/2"].sCapHeight = 756
 f["OS/2"].sxHeight = 536

@@ -34,3 +34,44 @@ for x in (80, 84, 90, 100):
         areas.append(ink)
     assert areas == sorted(areas)
     print(x, areas)
+
+
+def check_yae(w, x):
+    """Both bridges must meet both pillars without filling the counter."""
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.pointInsidePen import PointInsidePen
+
+    glyphs = f.getGlyphSet(location={"wght": w, "wdth": x})
+    for cp in range(ord("럐"), ord("럐") + 28):
+        pen = RecordingPen()
+        glyphs[cm[cp]].draw(pen)
+        contours = []
+        for op, coords in pen.value:
+            if op == "moveTo":
+                contours.append([])
+            contours[-1].extend(coords)
+        # The two pillars are followed by two horizontal bridges.
+        i = (
+            next(i for i, pts in enumerate(contours) if max(y for _, y in pts) > 790)
+            - 1
+        )
+        lower, upper = contours[i + 2 : i + 4]
+        assert len(lower) == len(upper) == 4, (chr(cp), w, x)
+        mid = (lower[1][1] + upper[0][1]) / 2
+        for y, filled in [
+            (mid, False),
+            (sum(v for _, v in lower) / 4, True),
+            (sum(v for _, v in upper) / 4, True),
+        ]:
+            for frac in (0, 0.5, 1):
+                # Bridge endpoints coincide with the centres of the stems.
+                u = lower[0][0] + frac * (lower[2][0] - lower[0][0])
+                test = PointInsidePen(None, (u, y))
+                pen.replay(test)
+                assert test.getResult() == (filled or frac != 0.5), (chr(cp), w, x)
+
+
+for w in (100, 400, 537, 900):
+    for x in (80, 84, 100):
+        check_yae(w, x)
+print("럐 and 27 final combinations OK")

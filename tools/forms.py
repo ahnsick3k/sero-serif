@@ -337,20 +337,23 @@ def draw(j, kind, args, widen=0):
     thick = (61, 16, 101)[k] * (0.94 if j >= 3 else 1)
     hair = (21, 10, 43)[k]
     if kind == "pair":
-        a, c, b, d, t, u, mid = args
+        a, c, b, d, t, u, *mids = args
         a = a * width + 3
         c = c * width + 7
         w = min(thick * 0.89, (c - a) * 0.705)
         ft = min((c - a - w) * 0.35, 17)
         p, f = pillar(a, Y(b) + 7, Y(t) - 2, w, hair, ft)
         q, g = pillar(c, Y(d) + 7, Y(u) - 2, w, hair, ft)
-        y = Y(mid)
+        parts = [(p, f), (q, g)]
         h = hair * 0.47
-        bridge = [
-            (round(x), round(z))
-            for x, z in [(a, y - h), (a, y + h), (c, y + h), (c, y - h)]
-        ]
-        return [(p, f), (q, g), (bridge, [1] * 4)]
+        for mid in mids:
+            y = Y(mid)
+            bridge = [
+                (round(x), round(z))
+                for x, z in [(a, y - h), (a, y + h), (c, y + h), (c, y - h)]
+            ]
+            parts.append((bridge, [1] * 4))
+        return parts
     if kind == "o":
         l, r, b, t, inner = args
         cx = (l + r) * width / 2
@@ -426,6 +429,21 @@ def remake(cp, g, masters, fit):
         boxes.append((min(x), max(x), min(y), max(y)))
         start = stop + 1
 
+    # In 럐 the enclosed space of ㅒ is a separate contour. The height
+    # heuristic in moved() can mistake it for a final. Construct both
+    # bridges with the pillars, using the original counter as a guide.
+    skip = None
+    if initial == 5 and vowel == "ㅒ":
+        outer = next(i for i, box in enumerate(boxes) if box[3] > 820)
+        skip = next(i for i, (l, r, b, t) in enumerate(boxes)
+                    if l > 550 and b > 370 and t < 660 and r - l > 100)
+        l, r, b, t = boxes[skip]
+        _, _, bottom, top = boxes[outer]
+        # Give the peaks of ㅅ, ㅈ and ㅎ clearance below the left foot.
+        bottom += {"럣": 69, "럧": 14, "럫": 16}.get(chr(cp), 0)
+        jobs[outer] = ("pair", (l - 28, r + 28, bottom + 32, bottom,
+                                top - 42, top, b - 20, t + 20))
+
     def is_initial_rieul(i):
         return (
             i in jobs
@@ -456,17 +474,24 @@ def remake(cp, g, masters, fit):
             return [(x + dx, y) for x, y in pts]
         return pts
 
+    leading = 0
     stems = []
     flags = []
     ends = []
     new = [[] for _ in range(6)]
     a = 0
     for i, b in enumerate(g.endPtsOfContours):
-        if i in jobs and jobs[i][0] in ("pair", "i"):
-            stems.append((len(ends), 3 if jobs[i][0] == "pair" else 1, len(flags)))
+        if i == skip:
+            a = b + 1
+            continue
+        if is_initial_rieul(i):
+            leading = len(ends)
+        if i in jobs and jobs[i][0] == "i":
+            stems.append((len(ends), 1, len(flags)))
         if i in jobs and jobs[i][0] == "pair":
             batch = [draw(j, *jobs[i]) for j in range(6)]
-            for part in range(3):
+            stems.append((len(ends), len(batch[0]), len(flags)))
+            for part in range(len(batch[0])):
                 for j in range(6):
                     pts, ff = batch[j][part]
                     if j == 0:
@@ -496,7 +521,7 @@ def remake(cp, g, masters, fit):
     g.flags = array("B", flags)
     g.endPtsOfContours = ends
     for stem, parts, start in stems:
-        if parts == 3:
+        if parts > 1:
             g.flags[0] |= 64
         for j, row in enumerate(new):
             # Keep a clear channel between an initial rieul and the vowel.
@@ -506,8 +531,8 @@ def remake(cp, g, masters, fit):
                 stats["fit"] += 1
                 end = ends[stem + parts - 1] + 1
                 row[start:end] = [(x + move, y) for x, y in row[start:end]]
-    if chr(cp) in "랴리릐":
+    if chr(cp) in "랴럐리릐":
         from ra import refine_rieul
 
-        refine_rieul(chr(cp), g, new, Stroke)
+        refine_rieul(chr(cp), g, new, Stroke, leading)
     return new
