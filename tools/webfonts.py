@@ -1,4 +1,4 @@
-"""Build a full webfont and a small first-paint specimen font."""
+"""Build the variable font, first-paint subset and landing page Latin face."""
 
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -9,8 +9,8 @@ fonts = root / "fonts"
 ttf = fonts / "SeroSerif-VF.ttf"
 
 
-def convert(name, chars=None):
-    f = TTFont(ttf, recalcTimestamp=False)
+def convert(name, chars=None, source=ttf):
+    f = TTFont(source, recalcTimestamp=False)
     if chars is not None:
         opts = subset.Options()
         opts.name_IDs = ["*"]
@@ -29,6 +29,8 @@ if __name__ == "__main__":
     if "--subset" not in sys.argv:
         convert("SeroSerif-VF.woff2")
     if "--full" not in sys.argv:
+        convert("InstrumentSerif-Regular.woff2",
+                source=Path(__file__).parent / "source/InstrumentSerif-Regular.ttf")
         chars = "".join(
             p.read_text() for p in root.iterdir() if p.suffix in (".html", ".js")
         ) + "".join(map(chr, range(32, 127)))
