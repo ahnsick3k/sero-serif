@@ -11,8 +11,7 @@ button{cursor:pointer;font:inherit;border:none;background:none;color:inherit;pad
 header,nav,.brand,.git,.head,.buttons,.primary,.more,.meta,.sliders,label,.caption,.examples,.file,footer{display:flex;align-items:center}
 header,footer,.head,.caption,.file{justify-content:space-between}
 header.gnb{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 24px);padding:6px;gap:2px;border:1px solid rgba(201,163,92,.45);border-radius:999px;background:rgba(20,16,11,.74);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(236,227,210,.12);font-size:.94rem;font-weight:550}
-.brand{font:500 1.42rem/1 var(--face);gap:8px;letter-spacing:-.02em;padding:7px 14px 7px 9px;border-radius:999px;white-space:nowrap}
-.brand img{width:27px;height:27px}
+.brand{font:500 1.42rem/1 var(--face);gap:8px;letter-spacing:-.02em;padding:7px 16px;border-radius:999px;white-space:nowrap}
 nav{gap:2px}
 nav a{padding:10px 15px;border-radius:999px;color:#d8cbb2;white-space:nowrap;transition:background .2s,color .2s}
 nav a:hover{background:rgba(236,227,210,.13);color:var(--ink)}
@@ -82,7 +81,7 @@ footer{padding:28px 0;border-top:1px solid}footer .type{font-size:2rem}
 @media(max-width:700px){
  .wrap{width:89%}
  header.gnb{top:max(12px,env(safe-area-inset-top));padding:5px;max-width:calc(100vw - 16px);font-size:.8rem;overflow-x:auto;scrollbar-width:none}header.gnb::-webkit-scrollbar{display:none}
- .brand{padding:6px}.brand span{display:none}.brand img{width:25px;height:25px}
+ .brand{padding:6px 10px}
  nav{gap:1px}nav a{padding:9px 7px}nav a.cta{margin-left:3px;padding:10px 12px}
  .git{margin-left:2px;padding:9px 9px}.git span{display:none}
  .hero{display:block;padding:104px 0 40px}
