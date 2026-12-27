@@ -33,3 +33,11 @@ $('#copy').onclick=async e=>{
  catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);button.textContent='선택한 코드를 복사하세요'}
  setTimeout(()=>button.textContent='CSS 복사',2400);
 };
+const navLinks=[...document.querySelectorAll('nav a[href^="#"]')];
+const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+ }
+},{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(section=>spy.observe(section));
