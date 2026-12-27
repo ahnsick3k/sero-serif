@@ -22,11 +22,15 @@ nav a.cta:hover{background:linear-gradient(135deg,#f2ddac,#d4af6a);color:#171208
 .git:hover{background:rgba(201,163,92,.14);color:var(--ink)}
 .git span,.more span{font-size:1.1rem}
 section[id]{scroll-margin-top:112px}
-.hero{position:relative;padding:clamp(128px,10vw,168px) 0 clamp(40px,4vw,72px)}
-.film{margin-top:clamp(36px,4vw,64px);border:1px solid var(--line);background:#000}
-.film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.intro{z-index:1}
-.hero figure{width:100%;pointer-events:none}
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:clamp(120px,14vh,168px) 24px clamp(56px,8vh,96px)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 72% 58% at 50% 52%,rgba(13,11,9,.42),rgba(13,11,9,.08) 62%,rgba(13,11,9,.34)),linear-gradient(rgba(13,11,9,.38),transparent 26%,transparent 68%,rgba(13,11,9,.72));pointer-events:none}
+.film{position:absolute;inset:0;margin:0;border:none;background:#000}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.intro{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:1100px}
+.hero figure{pointer-events:none}
+.hero .meta,.hero .buttons{justify-content:center}
+.hero .lead{color:#e2d6bd;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero h1{text-shadow:0 4px 44px rgba(0,0,0,.5)}
 figure img{width:100%;height:auto;display:block}
 .meta{font:500 .8rem/1.5 ui-monospace,Menlo,monospace;color:var(--red);letter-spacing:.055em;gap:14px}
 .meta i{display:block;width:7px;height:7px;border-radius:50%;background:currentColor}.meta b{font-weight:400}
@@ -84,7 +88,8 @@ footer{padding:28px 0;border-top:1px solid}footer .type{font-size:2rem}
  .brand{padding:6px 10px}
  nav{gap:1px}nav a{padding:9px 7px}nav a.cta{margin-left:3px;padding:10px 12px}
  .git{margin-left:2px;padding:9px 9px}.git span{display:none}
- .hero{display:block;padding:104px 0 40px}
+ .hero{padding:112px 18px 64px}
+ .buttons{justify-content:center}
  .meta{font-size:.72rem;gap:10px}
  h1{margin:21px 0 18px}h1 span:first-child{font-size:26vw}h1 span+span{font-size:12vw;margin-top:.23em}
  .lead{font-size:.92rem}.lead br{display:none}
