@@ -16,11 +16,11 @@ RIEUL_OPEN = {
     "ㅐ": (40, 65),
     "ㅑ": (20, 25),
     "ㅒ": (40, 75),
-    "ㅓ": (70, 70),
+    "ㅓ": (20, 70),
     "ㅔ": (65, 65),
-    "ㅕ": (70, 70),
+    "ㅕ": (20, 70),
     "ㅖ": (65, 65),
-    "ㅣ": (45, 75),
+    "ㅣ": (20, 75),
 }
 # Complex vowels keep the rieul merged with the horizontal stroke, so the
 # combined contour is stretched slightly and the right pillar shifts.
