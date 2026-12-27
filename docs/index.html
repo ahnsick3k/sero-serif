@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sero Serif — 세로 세리프</title>
+<meta name="description" content="세로 세리프는 길고 가는 자형과 선명한 획 대비를 가진 한영 제목용 가변 글꼴입니다. 원하는 문장으로 굵기와 폭을 조절하고 무료로 내려받으세요.">
+<meta name="theme-color" content="#f8f6ef">
+<meta property="og:title" content="Sero Serif · 세로 세리프">
+<meta property="og:description" content="한글과 영문을 한 줄에 담는 장체 가변 글꼴">
+<meta property="og:image" content="https://ahnsick3k.github.io/sero-serif/assets/cover.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="fonts/SeroSerif-Specimen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap">
+<a class="brand" href="#top" lang="en"><img src="assets/icon.svg" alt="" width="31" height="31">Sero Serif</a>
+<nav aria-label="본문 바로가기"><a href="#try">미리보기</a><a href="#design">글꼴 이야기</a><a href="#weights">굵기</a><a href="#download">다운로드</a></nav>
+<a class="git" href="https://github.com/ahnsick3k/sero-serif">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap">
+<section class="hero" aria-labelledby="name">
+<div class="intro">
+<p class="meta"><i></i> VARIABLE TYPEFACE <b> / </b> V.0.3</p>
+<h1 id="name"><span lang="en">Sero Serif</span><span>세로 세리프</span></h1>
+<p class="lead">한글과 영문을 한 줄에 담는 <br>폭이 좁고 세로획이 긴 제목용 가변 글꼴</p>
+<div class="buttons"><a class="primary" href="fonts/SeroSerif-VF.ttf" download>글꼴 다운로드 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a><a class="more" href="#try">직접 써보기 <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure><img src="assets/form.svg" width="880" height="920" alt="굵기와 폭을 달리한 S의 윤곽 52개를 겹친 선화"></figure>
+</section>
+<section class="block" id="try">
+<div class="head"><h2>미리보기</h2><button id="reset" type="button">↺　초기화</button></div>
+<div class="sliders">
+<label>굵기 <input type="range" id="w" min="100" max="900" value="400"><output for="w">400</output></label>
+<label>폭 <input type="range" id="x" min="80" max="100" value="84"><output for="x">84</output></label>
+<label>크기 <input type="range" id="size" min="28" max="220" value="106"><output for="size">106</output></label>
+</div>
+<div class="paper"><div class="type" id="sample" lang="ko" role="textbox" spellcheck="false" contenteditable="plaintext-only" aria-multiline="true" aria-label="직접 문구 입력" data-placeholder="여기에 문장을 입력하세요">달빛이 머문 자리</div></div>
+<div class="caption"><div class="examples" aria-label="예시 문구"><button aria-pressed="true">한글</button><button>한영 혼용</button><button>영문</button><button>숫자와 기호</button></div><span>큰 글자를 눌러 문장을 바꿔 보세요.</span></div>
+</section>
+<section class="block" id="design">
+<div class="story"><h2>글꼴 이야기</h2>
+<div class="text">
+<h3 class="type">한글도 조금 더 길고 가늘게</h3>
+<p>Instrument Serif로 영문 제목을 쓰고 옆에 한글을 놓으면, 한글이 유난히 넓어 보였습니다. 영문의 길쭉한 인상과 잘 어울리면서 받침까지 또렷한 한글을 만들고 싶었습니다.</p>
+<p>고운바탕의 부드러운 곡선을 살리면서 글자의 폭을 좁혔습니다. 가로획은 가늘게 다듬고 세로획에는 무게를 실었습니다. ‘라’의 마지막 획은 ‘나’와 ‘다’의 흐름을 따라 살짝 위로 올렸습니다.</p>
+</div></div>
+<div class="details">
+<div><div class="type">나 다 라</div><p>아래로 내려와 가볍게 들리는 끝획</p></div>
+<div><div class="type">이 O o</div><p>위아래는 얇고 양옆은 두꺼운 곡선</p></div>
+<div><div class="type">삶 맑 읽</div><p>옆 자음에 맞춰 폭을 조절한 겹받침</p></div>
+</div>
+</section>
+<section class="block" id="weights">
+<div class="head"><h2>굵기별 견본</h2><span class="meta">100 — 900</span></div>
+<div id="scale"></div>
+</section>
+<section class="block" id="download">
+<div class="story"><h2>다운로드</h2><div class="text">
+<p>세로 세리프 0.3은 현대 한글 11,172자를 담은 시험판입니다. 굵기 100~900, 폭 80~100 사이에서 조절할 수 있습니다. 복잡한 받침이 있는 제목은 굵게 쓸수록 폭을 넉넉하게 잡아 주세요.</p>
+<a class="file" href="fonts/SeroSerif-VF.ttf" download>설치용 가변 글꼴 <span>TTF　↓</span></a>
+<a class="file" href="fonts/SeroSerif-VF.woff2" download>웹용 가변 글꼴 <span>WOFF2　↓</span></a>
+<a class="file" href="https://github.com/ahnsick3k/sero-serif/releases/tag/v0.3.0">전체 패키지와 변경 기록 <span>GitHub　↗</span></a>
+<details><summary>웹사이트에 적용하기</summary><p>WOFF2 파일을 스타일시트와 같은 폴더에 저장하고 아래 코드를 추가하세요.</p>
+<pre><code>@font-face {
+  font-family: "Sero Serif";
+  src: url("./SeroSerif-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 80% 100%;
+  font-display: swap;
+}
+
+h1 {
+  font-family: "Sero Serif", serif;
+  font-weight: 400;
+  font-stretch: 84%;
+}</code></pre><button id="copy">CSS 복사</button></details>
+</div></div>
+</section>
+<section class="block story" id="license">
+<h2>제작과 라이선스</h2>
+<div class="text">
+<p>세로 세리프는 Yanghee Ryu의 <a href="https://github.com/yangheeryu/Gowun-Batang">고운바탕</a>과 Rodrigo Fuenzalida의 <a href="https://github.com/Instrument/instrument-serif">Instrument Serif</a>를 바탕으로 만든 독립 프로젝트입니다.</p>
+<p><a href="fonts/OFL.txt">SIL Open Font License 1.1</a>에 따라 개인 작업과 상업적 작업에 무료로 사용할 수 있습니다. 글꼴 파일만 따로 판매할 수 없으며, 파일을 재배포할 때는 저작권과 라이선스 안내를 함께 제공해 주세요.</p>
+<p>글자가 겹쳐 보인다면 <a href="https://github.com/ahnsick3k/sero-serif/issues">GitHub 이슈</a>에 해당 문구와 굵기, 폭을 알려 주세요.</p>
+</div></section>
+</main>
+<footer class="wrap"><span class="type" lang="en">Sero Serif</span><a href="#top">위로 ↑</a></footer>
+</body></html>
