@@ -50,3 +50,40 @@ if(reveal){
  },{threshold:.25});
  revealObserver.observe(reveal);
 }
+
+/* First screen: one scroll gesture moves the film fully out of view and
+   lands exactly on the title. The rest of the page scrolls naturally. */
+const hero=document.querySelector('.hero'),titleBlock=document.querySelector('.title-block');
+if(hero&&titleBlock){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let snapping=false;
+ const titleTop=()=>titleBlock.getBoundingClientRect().top+scrollY;
+ const goTo=top=>{
+  snapping=true;
+  scrollTo({top,behavior:reduced.matches?'auto':'smooth'});
+  setTimeout(()=>{snapping=false},reduced.matches?50:950);
+ };
+ const inFilm=()=>scrollY<titleTop()-4;
+ const atTitleTop=()=>Math.abs(scrollY-titleTop())<=4;
+ addEventListener('wheel',e=>{
+  if(snapping){e.preventDefault();return}
+  if(e.deltaY>0&&inFilm()){e.preventDefault();goTo(titleTop())}
+  else if(e.deltaY<0&&atTitleTop()){e.preventDefault();goTo(0)}
+ },{passive:false});
+ let touchY=null;
+ addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:true});
+ addEventListener('touchmove',e=>{
+  if(touchY===null)return;
+  const dy=touchY-e.touches[0].clientY;
+  if(snapping){e.preventDefault();return}
+  if(dy>24&&inFilm()){e.preventDefault();touchY=null;goTo(titleTop())}
+  else if(dy<-24&&atTitleTop()){e.preventDefault();touchY=null;goTo(0)}
+ },{passive:false});
+ addEventListener('keydown',e=>{
+  if(snapping||e.target!==document.body)return;
+  if(['ArrowDown','PageDown',' '].includes(e.key)&&inFilm()){e.preventDefault();goTo(titleTop())}
+  else if(['ArrowUp','PageUp'].includes(e.key)&&atTitleTop()){e.preventDefault();goTo(0)}
+ });
+ const hint=document.querySelector('.scroll-hint');
+ if(hint)hint.addEventListener('click',e=>{e.preventDefault();goTo(titleTop())});
+}
