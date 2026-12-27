@@ -1,5 +1,5 @@
-@font-face{font-family:Cover;src:url(fonts/SeroSerif-Specimen.woff2) format("woff2");font-weight:100 900;font-stretch:80% 100%;font-display:swap}
-@font-face{font-family:Sero;src:url(fonts/SeroSerif-VF.woff2) format("woff2");font-weight:100 900;font-stretch:80% 100%;font-display:swap}
+@font-face{font-family:Cover;src:url(fonts/SeroSerif-Specimen.woff2?v=0.3.2) format("woff2");font-weight:100 900;font-stretch:80% 100%;font-display:swap}
+@font-face{font-family:Sero;src:url(fonts/SeroSerif-VF.woff2?v=0.3.2) format("woff2");font-weight:100 900;font-stretch:80% 100%;font-display:swap}
 :root{--ink:#ece3d2;--red:#c9a35c;--paper:#0d0b09;--line:#3d352a;--muted:#a79a84;--face:Cover,Sero,serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}

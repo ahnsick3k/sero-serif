@@ -506,4 +506,8 @@ def remake(cp, g, masters, fit):
                 stats["fit"] += 1
                 end = ends[stem + parts - 1] + 1
                 row[start:end] = [(x + move, y) for x, y in row[start:end]]
+    if chr(cp) in "랴리릐":
+        from ra import refine_rieul
+
+        refine_rieul(chr(cp), g, new, Stroke)
     return new

@@ -2,7 +2,7 @@
 
 [![Sero Serif 세로 세리프](docs/assets/cover.png)](https://ahnsick3k.github.io/sero-serif/)
 
-**[직접 써보기](https://ahnsick3k.github.io/sero-serif/) · [다운로드](https://github.com/ahnsick3k/sero-serif/releases/tag/v0.3.1) · [문제 제보](https://github.com/ahnsick3k/sero-serif/issues)**
+**[직접 써보기](https://ahnsick3k.github.io/sero-serif/) · [다운로드](https://github.com/ahnsick3k/sero-serif/releases/tag/v0.3.2) · [문제 제보](https://github.com/ahnsick3k/sero-serif/issues)**
 
 세로 세리프는 한글과 영문을 한 줄에 넣기 위해 만든 제목용 가변 글꼴입니다. 고운바탕의 곡선을 살리면서 한글의 폭을 좁혔습니다. 가로획은 가늘게 두고 세로획에는 무게를 실어 Instrument Serif의 길쭉한 영문과 어울리도록 했습니다.
 
@@ -39,7 +39,7 @@ h1 {
 
 ## 시험판 안내
 
-0.3.1에서는 초성 ‘ㄹ’이 모음 옆에서 좁아지던 문제를 고쳤습니다. 0.3에서는 ‘라’의 위쪽 꺾임을 안으로 들이고 마지막 획을 곡선으로 다듬었습니다. 조합에 따라 일부 획이 붙을 수 있습니다. 굵기 400·폭 84에서 외곽선이 닿는 한글 57자가 자동 검사에서 확인되었습니다. 접촉이 모두 오류인 것은 아니며 작은 크기나 폭이 좁은 굵은 글자에서는 개별 확인이 필요합니다. 확장 라틴과 일부 기호에는 가변 축이 적용되지 않습니다. 가로쓰기 제목에 최적화했습니다.
+0.3.2에서는 ‘랴·리·릐’의 초성 ㄹ을 이전 가로·세로의 약 95%로 줄이고, ‘릐’의 가로획을 완만하게 다듬었습니다. 세 글자의 폭은 유지했습니다. 0.3.1에서는 초성 ‘ㄹ’이 모음 옆에서 좁아지던 문제를 고쳤습니다. 0.3에서는 ‘라’의 위쪽 꺾임을 안으로 들이고 마지막 획을 곡선으로 다듬었습니다. 조합에 따라 일부 획이 붙을 수 있습니다. 굵기 400·폭 84에서 외곽선이 닿는 한글 57자가 자동 검사에서 확인되었습니다. 접촉이 모두 오류인 것은 아니며 작은 크기나 폭이 좁은 굵은 글자에서는 개별 확인이 필요합니다. 확장 라틴과 일부 기호에는 가변 축이 적용되지 않습니다. 가로쓰기 제목에 최적화했습니다.
 
 글꼴 문제를 발견하면 사용한 글자, 굵기, 폭, 크기, 앱 이름과 화면을 이슈에 남겨 주세요.
 
@@ -56,6 +56,14 @@ python tools/webfonts.py
 python tools/art.py
 python tools/verify.py
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+For a targeted 0.3.2 build that preserves the 0.3.1 outlines of every other glyph, replace the full build step above with the following commands before generating the webfonts. This avoids small differences from floating-point rounding across compilers.
+
+```sh
+git show v0.3.1:docs/fonts/SeroSerif-VF.ttf > .venv/sero-031.ttf
+python tools/build.py --proof
+python tools/update_032.py .venv/sero-031.ttf
 ```
 
 Open [the local specimen](http://127.0.0.1:8000). After editing the examples, rebuild the small first-load font with `python tools/webfonts.py --subset`.

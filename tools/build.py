@@ -83,9 +83,9 @@ for key, val in {
     0: "Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)\nCopyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
     1: "Sero Serif",
     2: "Regular",
-    3: "0.310;NONE;SeroSerif-Regular",
+    3: "0.320;NONE;SeroSerif-Regular",
     4: "Sero Serif Regular",
-    5: "Version 0.310",
+    5: "Version 0.320",
     6: "SeroSerif-Regular",
     9: "Original designs by Yanghee Ryu and Rodrigo Fuenzalida. Adapted for Sero Serif.",
     10: "Independent condensed variable display typeface. Based on Gowun Batang and Instrument Serif.",
@@ -95,7 +95,7 @@ for key, val in {
     names.setName(val, key, 3, 1, 1033)
 for key, val in {1: "세로 세리프", 2: "Regular", 4: "세로 세리프 Regular"}.items():
     names.setName(val, key, 3, 1, 1042)
-f["head"].fontRevision = 0.31
+f["head"].fontRevision = 0.32
 f["OS/2"].achVendID = "NONE"
 f["OS/2"].sCapHeight = 756
 f["OS/2"].sxHeight = 536

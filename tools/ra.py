@@ -1,4 +1,4 @@
-"""Optical drawing for the leading rieul in U+B77C only."""
+"""Optical drawing for the leading rieul in 라, 랴, 리 and 릐."""
 
 
 def ra(s, lo, hi, b, t, stem, hair):
@@ -40,3 +40,62 @@ def ra(s, lo, hi, b, t, stem, hair):
     L(lo + 3, t - 13)
     Q(lo - 1, t - 4, lo + 10, t - 5)
     return s.close()
+
+
+def refine_rieul(ch, glyph, rows, stroke):
+    """Fit the curved 라 form to 95% of the original leading contour.
+
+    Apply after spacing so the vowel and advance remain in place. 릐 has a
+    separate eu stroke below its initial, which needs a shallower angle.
+    """
+    from array import array
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
+
+    def bounds(points, flags):
+        part = Glyph()
+        part.numberOfContours = 1
+        part.coordinates = GlyphCoordinates(points)
+        part.flags = flags
+        part.endPtsOfContours = [len(points) - 1]
+        pen = BoundsPen(None)
+        part.draw(pen, None)
+        return pen.bounds
+
+    end = glyph.endPtsOfContours[0] + 1
+    assert glyph.numberOfContours == (3 if ch == "릐" else 2)
+    for j, row in enumerate(rows):
+        l, b, r, t = bounds(row[:end], glyph.flags[:end])
+        cx, cy = (l + r) / 2, (b + t) / 2
+        k = j % 3
+        stem = (61, 16, 101)[k] * (0.94 if j >= 3 else 1) * 0.89
+        hair = (21, 10, 43)[k]
+        points, flags = ra(stroke(), l, r + 10, b, t, stem, hair)
+        if ch == "릐":
+            # A low, flatter tail above the horizontal vowel.
+            points = [
+                (x, y - max(0, x - cx) * 0.19 if y < b + 135 else y) for x, y in points
+            ]
+            start = glyph.endPtsOfContours[1] + 1
+            bar = row[start:]
+            xmin = min(x for x, y in bar)
+            xmax = max(x for x, y in bar)
+            row[start:] = [
+                (
+                    round(x - 10 * (x - xmin) / (xmax - xmin)),
+                    round(y - 0.08 * (x - (xmin + xmax) / 2)),
+                )
+                for x, y in bar
+            ]
+        left, bottom, right, top = bounds(points, flags)
+        sx = 0.95 * (r - l) / (right - left)
+        sy = 0.95 * (t - b) / (top - bottom)
+        row[:end] = [
+            (
+                round(cx + (x - (left + right) / 2) * sx),
+                round(cy + (y - (bottom + top) / 2) * sy),
+            )
+            for x, y in points
+        ]
+    glyph.flags = array("B", flags) + glyph.flags[end:]
+    glyph.endPtsOfContours = [i + len(flags) - end for i in glyph.endPtsOfContours]

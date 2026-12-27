@@ -1,3 +1,13 @@
+## Sero Serif 0.3.2 · 랴, 리, 릐
+
+- ‘랴·리·릐’의 초성 ㄹ을 가로와 세로 각각 기존의 약 95%로 줄였습니다.
+- ‘랴·리’의 마지막 획을 ‘라’와 어울리도록 조정하고 ‘릐’의 가로획은 기울기를 낮춰 세로획과 거리를 뒀습니다.
+- 다른 글자의 윤곽과 모든 글자의 폭은 v0.3.1과 같습니다.
+
+[직접 써보기](https://ahnsick3k.github.io/sero-serif/?v=0.3.2)
+
+The initial rieul in 랴, 리 and 릐 is now approximately 95% of its previous width and height. The horizontal vowel stroke in 릐 has a gentler slope. Advance widths are unchanged.
+
 ## Sero Serif 0.3.1
 
 - 초성 ‘ㄹ’이 세로 모음(ㅏㅐㅑㅒㅓㅔㅕㅖㅣ)과 복합 모음(ㅙㅚㅝㅞㅟㅢ) 옆에서 너무 좁아지던 문제 수정. ‘ㄹ’을 넓히고 모음을 오른쪽으로 밀어 속공간과 간격을 확보했습니다. 예: ‘리’의 폭 618→665, ‘러’ 626→669, ‘레’ 647→668.
