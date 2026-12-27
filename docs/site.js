@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 const $=selector=>document.querySelector(selector);
 const sample=$('#sample'),controls=[...document.querySelectorAll('input')];
 const presets=[sample.textContent,'라일락이 피는 밤 Lilac Nights','The shape of a quiet day','서울 37° 33′ N · 126° 59′ E'];
@@ -41,3 +42,11 @@ const spy=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(section=>spy.observe(section));
+
+const reveal=document.querySelector('.reveal');
+if(reveal){
+ const revealObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('in');revealObserver.disconnect()}
+ },{threshold:.25});
+ revealObserver.observe(reveal);
+}

@@ -12,8 +12,8 @@
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="fonts/SeroSerif-Specimen.woff2?v=0.3.2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0.3.2-hero90-instrument">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=0.3.2-split-hero">
+<script src="site.js?v=0.3.2-split-hero" defer></script>
 </head>
 <body id="top">
 <header class="gnb">
@@ -22,14 +22,17 @@
 <a class="git" href="https://github.com/ahnsick3k/sero-serif">GitHub <span aria-hidden="true">↗</span></a>
 </header>
 <main class="wrap">
-<section class="hero" aria-labelledby="name">
-<div class="intro">
+<section class="hero" aria-label="세로 세리프 인트로 영상">
+<figure class="film"><video src="assets/sero-serif-hero.mp4" poster="assets/sero-serif-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="세로 세리프 타이포그래피 인트로 영상"></video></figure>
+<a class="scroll-hint" href="#title"><span>아래로 스크롤하세요</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v12m-5-5 5 5 5-5"/></svg></a>
+</section>
+<section class="title-block" id="title" aria-labelledby="name">
+<div class="intro reveal">
 <p class="meta"><i></i> VARIABLE TYPEFACE <b> / </b> V.0.3.2</p>
 <h1 id="name"><span lang="en">Sero Serif</span><span>세로 세리프</span></h1>
 <p class="lead">한글과 영문을 한 줄에 담는 <br>폭이 좁고 세로획이 긴 제목용 가변 글꼴</p>
 <div class="buttons"><a class="primary" href="fonts/SeroSerif-VF.ttf?v=0.3.2" download>글꼴 다운로드 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a><a class="more" href="#try">직접 써보기 <span aria-hidden="true">↓</span></a></div>
 </div>
-<figure class="film"><video src="assets/sero-serif-hero.mp4" poster="assets/sero-serif-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="세로 세리프 타이포그래피 인트로 영상"></video></figure>
 </section>
 <section class="block" id="try">
 <div class="head"><h2>미리보기</h2><button id="reset" type="button">↺　초기화</button></div>
