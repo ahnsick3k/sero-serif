@@ -27,6 +27,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/SeroSerif-Specimen.woff2?v=0.3.3" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Google Analytics 4 (ahnsickhaus.com 과 같은 측정 ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H4WPQH2KF4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H4WPQH2KF4');</script>
 <link rel="stylesheet" href="style.css?v=0.3.3-outline">
 <script src="site.js?v=0.3.3-outline" defer></script>
 </head>
@@ -137,4 +140,23 @@ h1 {
 </div></section>
 </main>
 <footer class="wrap"><span class="type" lang="en">Sero Serif <small>v0.3.3</small></span><a class="to-top" href="#top">위로 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/></svg></a></footer>
+<script>
+(function(){
+  var send=function(name,params){ if(window.gtag) gtag('event',name,params||{}); };
+  document.querySelectorAll('a[download]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var file=(a.getAttribute('href')||'').split('?')[0].split('/').pop();
+      send('font_download',{file_name:file,placement:a.closest('#download')?'download_section':'hero'});
+    });
+  });
+  var tried=false;
+  var mark=function(kind){ if(tried) return; tried=true; send('specimen_try',{try_kind:kind}); };
+  ['w','x','size'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',function(){mark('slider');}); });
+  var sample=document.getElementById('sample'); if(sample) sample.addEventListener('input',function(){mark('text');});
+  var copy=document.getElementById('copy'); if(copy) copy.addEventListener('click',function(){send('css_copy');});
+  document.querySelectorAll('a[href*="github.com/ahnsick3k/sero-serif"]').forEach(function(a){
+    a.addEventListener('click',function(){ send('github_click',{link_url:a.href}); });
+  });
+})();
+</script>
 </body></html>
