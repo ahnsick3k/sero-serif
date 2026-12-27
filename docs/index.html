@@ -18,26 +18,56 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/SeroSerif-Specimen.woff2?v=0.3.3" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0.3.3-scroll-snap">
-<script src="site.js?v=0.3.3-scroll-snap" defer></script>
+<link rel="stylesheet" href="style.css?v=0.3.3-outline">
+<script src="site.js?v=0.3.3-outline" defer></script>
 </head>
 <body id="top">
 <header class="gnb">
 <a class="brand" href="#top" lang="en" aria-label="Sero Serif 맨 위로"><span>Sero Serif</span></a>
 <nav aria-label="본문 바로가기"><a href="#try">미리보기</a><a href="#design">글꼴 이야기</a><a href="#weights">굵기</a><a class="cta" href="#download">다운로드</a></nav>
-<a class="git" href="https://github.com/ahnsick3k/sero-serif">GitHub <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
+<a class="git" href="https://github.com/ahnsick3k/sero-serif" aria-label="GitHub"><span>GitHub</span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
 </header>
 <main class="wrap">
 <section class="hero" aria-label="세로 세리프 인트로 영상">
-<figure class="film"><video src="assets/sero-serif-hero.mp4" poster="assets/sero-serif-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="세로 세리프 타이포그래피 인트로 영상"></video></figure>
+<figure class="film"><video src="assets/sero-serif-hero.mp4" poster="assets/sero-serif-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="세로 세리프 타이포그래피 인트로 영상"></video>
+<div class="film-still" hidden aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+    <g id="s-curves"></g>
+    <use href="#s-curves" transform="rotate(180 720 450)"/>
+  </svg>
+  <div class="film-name"><span lang="en">Sero Serif</span>세로 세리프</div>
+</div>
+</figure>
 <a class="scroll-hint" href="#title"><span>아래로 스크롤하세요</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></a>
 </section>
 <section class="title-block" id="title" aria-labelledby="name">
-<div class="intro reveal">
-<p class="meta"><i></i> VARIABLE TYPEFACE <b> / </b> V.0.3.3</p>
-<h1 id="name"><span lang="en">Sero Serif</span><span>세로 세리프</span></h1>
-<p class="lead">한글과 영문을 한 줄에 담는 <br>폭이 좁고 세로획이 긴 제목용 가변 글꼴</p>
+<div class="title-spread reveal">
+<div class="intro">
+<h1 id="name"><span lang="en">Sero Serif</span><span class="name-line"><span class="korean">세로 세리프</span><small class="version">v0.3.3</small></span></h1>
+<p class="lead">폭이 좁고 세로획이 긴 가변 명조체로<br>한글과 영문 제목을 한 줄에 조판해 보세요.</p>
 <div class="buttons"><a class="primary" href="fonts/SeroSerif-VF.ttf?v=0.3.3" download>글꼴 다운로드 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></a><a class="more" href="#try">직접 써보기 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></a></div>
+</div>
+<figure class="proof" aria-label="글자별 획과 곡선 조절점">
+  <div class="drawing">
+    <div class="metrics"><span id="unicode">U+C138</span><span>굵기 <b id="proof-weight">400</b>　폭 <b id="proof-width">84</b></span></div>
+    <svg viewBox="0 0 1000 960" role="img" aria-labelledby="glyph-label">
+      <title id="glyph-label">세의 윤곽과 곡선 조절점</title>
+      <path class="guides" d="M0 80H1000 M0 880H1000 M164 0V960 M836 0V960"/>
+      <path class="ticks" d="M152 80h24m-12-12v24 M824 80h24m-12-12v24 M152 880h24m-12-12v24 M824 880h24m-12-12v24"/>
+      <path id="outline"/>
+      <path id="handles"/>
+      <path id="off-curve"/>
+      <path id="on-curve"/>
+    </svg>
+  </div>
+  <figcaption class="glyphs" role="group" aria-label="확대할 글자">
+    <button type="button" aria-pressed="true">세</button>
+    <button type="button" aria-pressed="false">로</button>
+    <button type="button" aria-pressed="false">리</button>
+    <button type="button" aria-pressed="false">프</button>
+    <button type="button" aria-pressed="false" lang="en">S</button>
+  </figcaption>
+</figure>
 </div>
 </section>
 <section class="block" id="try">
@@ -53,15 +83,15 @@
 <section class="block" id="design">
 <div class="story"><h2>글꼴 이야기</h2>
 <div class="text">
-<h3 class="type">한글도 조금 더 길고 가늘게</h3>
+<h3 class="type">한글의 폭을 좁힌 이유</h3>
 <p>Instrument Serif로 영문 제목을 쓰고 옆에 한글을 놓으면, 한글이 유난히 넓어 보였습니다. 영문의 길쭉한 인상과 잘 어울리면서 받침까지 또렷한 한글을 만들고 싶었습니다.</p>
 <p>고운바탕의 부드러운 곡선을 살리면서 글자의 폭을 좁혔습니다. 가로획은 가늘게 다듬고 세로획에는 무게를 실었습니다. ‘라’의 마지막 획은 ‘나’와 ‘다’의 흐름을 따라 살짝 위로 올렸습니다.</p>
 </div></div>
-<div class="details">
+<section class="details" aria-label="끝획과 곡선, 겹받침 견본">
 <div><div class="type">나 다 라</div><p>아래로 내려와 가볍게 들리는 끝획</p></div>
 <div><div class="type">이 O o</div><p>위아래는 얇고 양옆은 두꺼운 곡선</p></div>
 <div><div class="type">삶 맑 읽</div><p>옆 자음에 맞춰 폭을 조절한 겹받침</p></div>
-</div>
+</section>
 </section>
 <section class="block" id="weights">
 <div class="head"><h2>굵기별 견본</h2><span class="meta">100 — 900</span></div>
@@ -69,7 +99,7 @@
 </section>
 <section class="block" id="download">
 <div class="story"><h2>다운로드</h2><div class="text">
-<p>세로 세리프 0.3.3는 현대 한글 11,172자를 담은 시험판입니다. 굵기 100~900, 폭 80~100 사이에서 조절할 수 있습니다. 복잡한 받침이 있는 제목은 굵게 쓸수록 폭을 넉넉하게 잡아 주세요.</p>
+<p>세로 세리프 v0.3.3은 현대 한글 11,172자를 담은 시험판입니다. 굵기 100~900, 폭 80~100 사이에서 조절할 수 있습니다. 복잡한 받침이 있는 제목은 굵게 쓸수록 폭을 넉넉하게 잡아 주세요.</p>
 <a class="file" href="fonts/SeroSerif-VF.ttf?v=0.3.3" download>설치용 가변 글꼴 <span>TTF <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span></a>
 <a class="file" href="fonts/SeroSerif-VF.woff2?v=0.3.3" download>웹용 가변 글꼴 <span>WOFF2 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span></a>
 <a class="file" href="https://github.com/ahnsick3k/sero-serif/releases/tag/v0.3.3">전체 패키지와 변경 기록 <span>GitHub <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></span></a>
@@ -86,7 +116,7 @@ h1 {
   font-family: "Sero Serif", serif;
   font-weight: 400;
   font-stretch: 84%;
-}</code></pre><button id="copy"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75m9 10.5H8.25m7.5 0a2.25 2.25 0 0 0-2.25-2.25H9.75a2.25 2.25 0 0 0-2.25 2.25m7.5 0V5.625c0-.621-.504-1.125-1.125-1.125H9.75c-.621 0-1.125.504-1.125 1.125v9.75m9 0H8.25"/></svg> CSS 복사</button></details>
+}</code></pre><button id="copy" aria-live="polite"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75m9 10.5H8.25m7.5 0a2.25 2.25 0 0 0-2.25-2.25H9.75a2.25 2.25 0 0 0-2.25 2.25m7.5 0V5.625c0-.621-.504-1.125-1.125-1.125H9.75c-.621 0-1.125.504-1.125 1.125v9.75m9 0H8.25"/></svg> CSS 복사</button></details>
 </div></div>
 </section>
 <section class="block story" id="license">
@@ -97,5 +127,5 @@ h1 {
 <p>글자가 겹쳐 보인다면 <a href="https://github.com/ahnsick3k/sero-serif/issues">GitHub 이슈</a>에 해당 문구와 굵기, 폭을 알려 주세요.</p>
 </div></section>
 </main>
-<footer class="wrap"><span class="type" lang="en">Sero Serif</span><a class="to-top" href="#top">위로 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/></svg></a></footer>
+<footer class="wrap"><span class="type" lang="en">Sero Serif <small>v0.3.3</small></span><a class="to-top" href="#top">위로 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/></svg></a></footer>
 </body></html>
